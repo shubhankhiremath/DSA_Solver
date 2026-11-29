@@ -1,3 +1,10 @@
+<img width="1917" height="902" alt="image" src="https://github.com/user-attachments/assets/c25ee72c-3de2-4fd1-b140-62ecc40583ea" />
+
+
+
+
+
+
 # DSA Instructor
 
 A strict AI-powered Data Structures and Algorithms instructor built with Node.js, Express, and the Google Gemini API.

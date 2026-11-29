@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content"
+    />
+    <title>DSA Instructor — AI Mentor</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Syntax Highlighting Theme (GitHub Dark) -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/styles/github-dark.min.css"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Mobile Backdrop -->
+      <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+      <!-- Left Sidebar -->
+      <aside id="sidebar" class="sidebar" aria-label="Chat navigation">
+        <div class="sidebar-header">
+          <div class="brand">
+            <div class="brand-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 18l6-6-6-6M8 6l-6 6 6 6" />
+              </svg>
+            </div>
+            <div class="brand-text">
+              <span class="brand-name">DSA Instructor</span>
+              <span class="brand-tag">C++17 • Strict Mode</span>
+            </div>
+          </div>
+
+          <button id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="Close sidebar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="sidebar-actions">
+          <button id="newChatBtn" class="new-chat-btn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            <span>New Chat</span>
+          </button>
+        </div>
+
+        <div class="history-section">
+          <div class="history-label">Chat History</div>
+          <ul id="chatHistoryList" class="history-list" aria-label="Previous conversations"></ul>
+        </div>
+
+        <div class="sidebar-footer">
+          <button id="clearAllBtn" class="clear-all-btn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" />
+            </svg>
+            <span>Clear All History</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Conversation Area -->
+      <main class="chat-main">
+        <header class="chat-header">
+          <div class="header-left">
+            <button
+              id="menuToggleBtn"
+              class="icon-btn"
+              type="button"
+              aria-label="Toggle sidebar"
+              title="Toggle sidebar"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 6h18M3 12h18M3 18h18" />
+              </svg>
+            </button>
+            <h2 id="currentChatTitle" class="chat-title">New DSA Session</h2>
+          </div>
+
+          <div class="header-right">
+            
+            <button
+              id="clearChatBtn"
+              class="clear-chat-btn"
+              type="button"
+              title="Clear current conversation"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+              </svg>
+              <span>Clear Chat</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Scrollable Messages / Welcome Container -->
+        <section id="chatContainer" class="chat-container" aria-live="polite">
+          <!-- Welcome Screen -->
+          <div id="welcomeScreen" class="welcome-screen">
+            
+            <h1>Your Personal DSA Instructor</h1>
+            <p class="welcome-subtitle">
+              No shortcuts, no fluff. Build rock-solid intuition, master time &amp; space
+              complexity, and solve problems step by step.
+            </p>
+
+            <div class="starter-grid">
+              <button
+                class="starter-card"
+                type="button"
+                data-prompt="Teach me DSA from fundamentals. Where should we start?"
+              >
+                <span class="starter-title">Start from Fundamentals</span>
+                <span class="starter-desc">Build a structured roadmap and solve your first problem</span>
+              </button>
+
+              <button
+                class="starter-card"
+                type="button"
+                data-prompt="Explain Two Sum: start with brute force, then optimize with intuition and C++17 code."
+              >
+                <span class="starter-title">Two Sum: Brute Force → Optimal</span>
+                <span class="starter-desc">Hashing intuition, dry run, and complexity analysis</span>
+              </button>
+
+              <button
+                class="starter-card"
+                type="button"
+                data-prompt="Teach me Binary Search invariants and give me a problem to test my understanding."
+              >
+                <span class="starter-title">Master Binary Search</span>
+                <span class="starter-desc">Avoid off-by-one bugs with loop invariants</span>
+              </button>
+
+              <button
+                class="starter-card"
+                type="button"
+                data-prompt="How do I recognize sliding window vs two pointers patterns?"
+              >
+                <span class="starter-title">Pattern Recognition</span>
+                <span class="starter-desc">Sliding window vs. two pointers intuition</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Messages List -->
+          <div id="messagesList" class="messages-list"></div>
+        </section>
+
+        <!-- Fixed Bottom Input Composer -->
+        <footer class="composer-wrapper">
+          <form id="chatForm" class="composer" autocomplete="off">
+            <textarea
+              id="messageInput"
+              rows="1"
+              placeholder="Ask a DSA question, share your approach, or paste C++ code..."
+              aria-label="Message input"
+            ></textarea>
+            <button
+              id="sendBtn"
+              class="send-btn"
+              type="submit"
+              disabled
+              aria-label="Send message"
+              title="Send (Enter)"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+              </svg>
+            </button>
+          </form>
+          <div class="composer-hint">
+            <span><strong>Enter</strong> to send</span>
+            <span>•</span>
+            <span><strong>Shift + Enter</strong> for new line</span>
+            <span>•</span>
+            <span>DSA topics only</span>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <!-- Markdown, Sanitizer & Syntax Highlighting -->
+    <script src="https://cdn.jsdelivr.net/npm/marked@14.1.2/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.7/dist/purify.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/highlight.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/languages/cpp.min.js"></script>
+
+    <script src="script.js"></script>
+  </body>
+</html>
